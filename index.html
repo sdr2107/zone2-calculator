@@ -205,7 +205,7 @@
       </div>
     </div>
 
-    <div style="font-size:0.82rem; font-weight:600; color:var(--mid); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.05em;">All Zones (HRR Method)</div>
+    <div style="font-size:0.82rem; font-weight:600; color:var(--mid); margin-bottom:10px; text-transform:uppercase; letter-spacing:0.05em;">All Zones (HRR Method, % of Reserve)</div>
     <div class="zone-table" id="zone-table"></div>
   </div>
 
@@ -266,7 +266,7 @@
       Zone 2 upper  =  Resting HR + (60% × HRR)
     </div>
 
-    <p class="body-text">Example: Two people, both with HRmax 180. Person A has a resting HR of 40 bpm (well-trained); Person B has 75 bpm (sedentary). The % HRmax method gives both the same Zone 2: 115–137 bpm. The HRR method correctly gives Person A: 112–148 bpm and Person B: 102–129 bpm — reflecting their very different physiology.</p>
+    <p class="body-text">Example: Two people, both with HRmax 180. Person A has a resting HR of 40 bpm (well-trained); Person B has 75 bpm (sedentary). The % HRmax method gives both the same Zone 2: 115–137 bpm. The HRR method correctly gives Person A: 96–124 bpm and Person B: 117–138 bpm — reflecting their very different physiology.</p>
 
     <p class="body-text">The HRR method is not perfect — the only way to confirm true metabolic thresholds is a laboratory lactate or gas exchange test. But as a practical field method for setting training targets, HRR is meaningfully more accurate than % HRmax.</p>
   </div>
@@ -282,8 +282,8 @@ const ZONE_DEFS = [
   { name: "Zone 5 — Maximal",    dot: "#DC2626", hrrLo: 0.85, hrrHi: 1.00 },
 ];
 
-// HRmax pct equivalent labels for reference
-const PCT_LABELS = ["<50%", "50–64%", "64–76%", "76–95%", "≥95%"];
+// Percent of heart rate reserve for each zone: the same figures as hrrLo and hrrHi above, which give the bpm.
+const PCT_LABELS = ["<30%", "30–40%", "40–60%", "60–85%", "≥85%"];
 
 function tanaka(age) { return Math.round(208 - 0.7 * age); }
 
